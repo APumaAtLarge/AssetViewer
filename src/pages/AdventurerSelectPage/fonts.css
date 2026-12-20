@@ -1,0 +1,22 @@
+/* Noto Sans SC (SIL Open Font License): subset for this page’s UI labels. */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./characters-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./characters-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(./characters-2.ttf) format('truetype');
+}

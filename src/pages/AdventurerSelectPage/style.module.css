@@ -1,0 +1,102 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: #100e0a;
+  color: #c9c7bb;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+/* The reference uses a 1552 × 873 canvas. Keep its proportions at any viewport size. */
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1552 / 873;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  background: #19160f;
+}
+
+.screen *, .screen *::before, .screen *::after { box-sizing: border-box; }
+.screen h1, .screen h2, .screen h3, .screen p { margin: 0; }
+.screen h2, .screen h3 { font-weight: 600; }
+.screen button { padding: 0; border: 0; font: inherit; color: inherit; background: transparent; }
+.screen button:focus-visible, .screen input:focus-visible { outline: 2px solid #eedba0; outline-offset: 4px; }
+
+.background { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.background::before {
+  content: "";
+  position: absolute;
+  inset: -85%;
+  background: repeating-conic-gradient(from 9deg at 51% 50%, #15120d 0deg 19deg, #272117 20deg 37deg, #1d1912 38deg 54deg);
+  transform: scale(1.1, .82) rotate(-18deg);
+  border-radius: 45%;
+}
+.background::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 49% 57%, transparent, #080704a3 85%); }
+
+.sidebar { position: absolute; inset: 0 auto 0 0; width: 25.9%; background: #09080632; }
+.playersHeading { position: absolute; top: 5.45%; left: 8.7%; right: 7.8%; display: flex; align-items: center; justify-content: space-between; color: #d2c28c; }
+.playersHeading h2 { font-size: 1.16cqw; }
+.playersHeading > span { font: 1.55cqw Georgia, serif; }
+.ornament { position: relative; width: 100%; height: 2cqw; display: grid; place-items: center; color: #737168; }
+.ornament::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: .16cqw; background: #77756a; clip-path: polygon(0 0, 98% 25%, 100% 0, 100% 70%, 2% 100%, 0 70%); }
+.ornament span { position: relative; padding: 0 .45cqw; background: #181610; font: bold 1.9cqw/.9 Georgia, serif; letter-spacing: -.3cqw; transform: rotate(-2deg); }
+.playersDivider { position: absolute; top: 8.65%; left: 7%; width: 88%; }
+.player { position: absolute; top: 12.55%; left: 7.4%; display: flex; gap: .65cqw; align-items: center; }
+.playerBadge { display: block; width: 2.25cqw; height: 2.25cqw; border: .22cqw solid #514750; background: #755785; box-shadow: inset 0 0 0 .12cqw #111; transform: rotate(-4deg); }
+.playerAvatar { width: 2.3cqw; height: 2.3cqw; border: .2cqw solid #a59673; border-radius: 50%; background: #68634d; box-shadow: 0 0 0 .15cqw #272620; }
+.playerName { color: #b7432d; font: 1.5cqw Georgia, serif; transform: scaleX(.8); transform-origin: left; }
+.chatPanel { position: absolute; top: 43%; bottom: 13%; left: 7%; width: 88%; display: flex; flex-direction: column; }
+.messages { padding: .2cqw .8cqw; overflow: auto; scrollbar-width: thin; }
+.messages p { display: flex; align-items: baseline; gap: .65cqw; color: #be452a; font-size: 1cqw; line-height: 1.8; overflow-wrap: anywhere; }
+.messages p > span { flex: 0 0 1.15cqw; height: 1.15cqw; align-self: center; border: .15cqw solid #969b84; border-radius: 50%; background: #638955; box-shadow: inset 0 0 0 .18cqw #252b1e; }
+.chatForm { position: absolute; bottom: 5.65%; left: 12%; width: 80.5%; height: 4.75%; display: flex; gap: .4cqw; }
+.chatInput { position: relative; flex: 1; min-width: 0; background: #f5ecd1; border: .18cqw solid #7e7557; border-radius: .4cqw; }
+.chatInput input { position: relative; width: 100%; height: 100%; padding: 0 .65cqw; border: 0; background: transparent; color: #292316; font-family: inherit; font-size: 1.1cqw; }
+.screen .send { position: relative; flex: 0 0 2.6cqw; margin: .25cqw 0; border: .2cqw solid #9b8651; border-radius: .3cqw; background: #eed58f; }
+.send span { position: absolute; inset: 0; display: grid; place-items: center; color: #302b1d; font: bold 1.7cqw Georgia, serif; }
+.send:disabled { opacity: .5; cursor: default; }
+
+.selection { position: absolute; inset: 0 auto 0 27.3%; width: 38%; }
+.selection h2 { position: absolute; top: 5.65%; font-size: 1.34cqw; color: #e0dfce; }
+.characterGrid { position: absolute; top: 19.2%; left: 5.9%; width: 92.3%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.55cqw 1.05cqw; }
+.characterCard { position: relative; width: 100%; aspect-ratio: .92; cursor: pointer; }
+.avatarCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cardFrame { position: absolute; inset: 0; pointer-events: none; }
+.cardFrame canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.3); }
+.cardFrameHover { opacity: 0; }
+.avatarBlock { position: absolute; inset: 22% 23% 20%; display: grid; place-items: center; background: var(--character-color); border: .18cqw solid #1c1b17; border-radius: 15% 15% 35% 35%; color: #26231f; font: bold 1.8cqw Georgia, "Microsoft YaHei", "Noto Sans SC", serif; box-shadow: .15cqw .2cqw #171612; }
+.characterCard:is(:hover, :focus-visible, :active) .cardFrameNormal { opacity: 0; }
+.characterCard:is(:hover, :focus-visible, :active) .cardFrameHover { opacity: 1; }
+.characterCard:hover .avatarBlock { filter: brightness(1.12); }
+.randomBlock { position: absolute; inset: 27% 24% 25%; display: grid; place-items: center; border: .18cqw solid #1f201b; background: #c1c0ac; color: #24251e; font: bold 2.8cqw Georgia, serif; transform: rotate(14deg); }
+
+.details { position: absolute; inset: 0 0 0 68.55%; }
+.characterName { position: absolute; top: 3.65%; left: 8%; right: 4%; color: #e6d791; text-align: center; font: 900 11.7cqw/1.03 "STKaiti", "KaiTi", "Microsoft YaHei", "Noto Sans SC", serif; letter-spacing: -.65cqw; text-shadow: .1cqw .12cqw #8a7851; white-space: nowrap; transform: rotate(-2deg); }
+.portrait { position: absolute; top: 24.5%; left: -.5%; width: 42%; height: 33%; }
+.portrait canvas { width: 100%; height: 100%; object-fit: contain; transform: scale(1.17); transform-origin: center 85%; }
+.stats { position: absolute; top: 30.7%; left: 45%; right: 6%; display: flex; justify-content: space-between; }
+.stat { width: 4.45cqw; display: flex; align-items: center; flex-direction: column; }
+.statCircle { display: grid; place-items: center; width: 4.2cqw; height: 4.2cqw; border: .25cqw solid #17160d; border-radius: 50%; background: var(--stat-color); box-shadow: 0 0 0 .12cqw #9c8350, inset 0 0 0 .18cqw #8c714a; }
+.statCircle i { display: block; width: 1.9cqw; height: 1.9cqw; border: .16cqw solid #32291e; background: #e4ccb033; border-radius: 20%; }
+.statValue { min-width: 3.2cqw; margin-top: -.2cqw; padding: .07cqw .4cqw; background: #e1c183; border: .1cqw solid #806a46; color: #352b1e; text-align: center; font: bold 1.1cqw/1.1 Georgia, serif; }
+.difficulty { position: absolute; top: 45.45%; left: 48%; width: 42%; text-align: center; }
+.difficulty h3 { font-size: 1.12cqw; }
+.difficulty p { margin-top: .3cqw; color: #99968d; font-size: .9cqw; }
+.description { position: absolute; top: 60.05%; left: 0; right: 4%; }
+.description h3, .startingItem h3 { font-size: 1.13cqw; line-height: 1.5; }
+.description ul { padding: 0; margin: .3cqw 0 0; list-style: none; color: #a4a29a; font-size: .93cqw; line-height: 1.45; }
+.description li::before { content: "*"; }
+.startingItem { position: absolute; top: 77.35%; left: 0; }
+.itemSlot { width: 4.35cqw; height: 4.35cqw; margin: .45cqw 0 0 .2cqw; padding: .5cqw; display: grid; place-items: center; background: #dfcba6; border: .24cqw double #453723; box-shadow: inset 0 0 .8cqw #b0916b; }
+.itemSlot span { width: 70%; height: 75%; border: .15cqw solid #4b3629; background: #a85240; transform: rotate(22deg); }
+.disconnect { position: absolute; bottom: 4.7%; left: 25.4%; display: flex; align-items: center; gap: .8cqw; color: #d4bd78 !important; font-size: 1.5cqw !important; text-shadow: .1cqw .15cqw #000; cursor: pointer; }
+.disconnectIcon { display: grid; place-items: center; width: 4.15cqw; height: 3.1cqw; color: #d8c78a; font: 3.3cqw/1 Georgia, serif; }
+.disconnect:hover { filter: brightness(1.25); }
+
+@media (max-width: 700px) {
+  .screen { min-width: 700px; }
+  .page { place-items: center start; }
+}

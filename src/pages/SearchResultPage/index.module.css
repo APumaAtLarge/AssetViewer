@@ -1,0 +1,10 @@
+.result-list {
+  /* overflow-y: auto; */
+  max-height: calc(100vh - 160px);
+}
+
+.no-result {
+  margin-left: 10px;
+  margin-top: 10px;
+  margin-bottom: 100px;
+}

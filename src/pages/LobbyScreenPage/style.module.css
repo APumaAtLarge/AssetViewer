@@ -1,0 +1,110 @@
+.page { --portal-gold: #d8bd70; --portal-ink: #17130e; }
+.gameViewport { background: #191610; }
+
+.portalBackground { position: absolute; inset: -20%; overflow: hidden; background: #1a1711; }
+.portalBackground::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: repeating-conic-gradient(from 22deg at 50% 51%, #19150f 0deg 12deg, #2b2419 13deg 28deg, #15120d 30deg 45deg);
+  transform: scale(1.2, .76) rotate(-5deg);
+  filter: blur(1px);
+  animation: portalTurn 90s linear infinite;
+}
+.portalBackground::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 57% 50%, rgba(119,95,55,.24), transparent 28%), radial-gradient(ellipse, transparent 30%, rgba(0,0,0,.72) 88%); }
+.portalBackground i { position: absolute; z-index: 1; width: 2px; height: 2px; border-radius: 50%; background: #806e49; box-shadow: 114px 72px #6a5a3d, 280px 194px #7b6847, 530px 44px #5b4d34, 740px 335px #77633e, 946px 113px #5e5138; opacity: .45; }
+.vignette { position: absolute; inset: 0; z-index: 1; box-shadow: inset 0 0 8vw 3vw rgba(0,0,0,.73); pointer-events: none; }
+
+.sidebar { position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; width: 28.5%; color: #d8cba6; text-shadow: 0 2px 2px #070604; }
+.sidebar::after { content: ""; position: absolute; top: 6%; right: 0; bottom: 4%; width: 1px; background: linear-gradient(transparent, rgba(214,195,145,.4) 12%, rgba(214,195,145,.25) 88%, transparent); }
+.sidebarPaper { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .76; filter: sepia(.45) brightness(.42); }
+.playersHeading { position: absolute; z-index: 2; left: 10%; right: 10%; top: 5.7%; display: flex; justify-content: space-between; font: 800 clamp(9px, 1.35vw, 22px)/1 "Noto Sans SC", sans-serif; }
+.flourish { position: absolute; z-index: 2; left: 10%; right: 10%; top: 11.2%; overflow: hidden; color: rgba(218,203,160,.5); font: 700 clamp(7px, .92vw, 15px)/1 serif; letter-spacing: .25em; white-space: nowrap; text-align: center; }
+.playerEntry { position: absolute; z-index: 2; left: 10%; right: 8%; top: 15%; min-height: 12%; display: grid; grid-template-columns: 8% 18% 1fr; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 5%; }
+.statusOrb { grid-row: 1 / 3; width: clamp(8px, 1.15vw, 18px); aspect-ratio: 1; border: 2px solid #18140d; border-radius: 50%; background: #72a759; box-shadow: 0 0 0 2px #cfba76; }
+.playerAvatar { grid-row: 1 / 3; display: grid; place-items: center; width: 100%; aspect-ratio: 1; color: #17110d; background: #c6b178; border: 2px solid #17130d; border-radius: 45% 45% 50% 43%; font: 900 clamp(10px, 1.5vw, 24px)/1 serif; transform: rotate(-3deg); }
+.playerEntry b { align-self: end; color: #c37050; font: 800 clamp(7px, .9vw, 14px)/1.2 "DM Mono", monospace; }
+.playerEntry small { align-self: start; margin-top: 3%; color: #b8a77f; font: 500 clamp(6px, .7vw, 11px)/1 sans-serif; }
+
+.chatPanel { position: absolute; z-index: 2; left: 8%; right: 7%; bottom: 17%; height: 42%; }
+.chatPanel > canvas { width: 100%; height: 100%; opacity: .36; filter: brightness(.64) sepia(.5); }
+.chatMessages { position: absolute; inset: 9% 8%; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.chatMessages p { margin: 0 0 4%; font: 600 clamp(6px, .72vw, 12px)/1.3 "Noto Sans SC", sans-serif; }
+.chatMessages i { display: inline-block; width: .7em; height: .7em; margin-right: 6px; border: 1px solid #d3c08d; border-radius: 50%; background: #815044; }
+.chatMessages p:last-child { color: #b96e55; }
+.chatForm { position: absolute; z-index: 3; left: 9%; right: 8%; bottom: 9.5%; height: 6.8%; }
+.chatForm > canvas { position: absolute; inset: 0 11% 0 0; width: 89%; height: 100%; filter: sepia(.25); }
+.chatForm input { position: absolute; left: 5%; top: 14%; width: 75%; height: 70%; padding: 0; border: 0; outline: 0; color: #1b1711; background: transparent; font: 600 clamp(7px, .8vw, 13px)/1 sans-serif; }
+.chatForm button { position: absolute; right: 0; width: 12%; height: 100%; padding: 0; border: 0; background: transparent; }
+.chatForm button canvas { width: 100%; height: 100%; }
+.disconnect { position: absolute; z-index: 3; left: 10%; bottom: 2.5%; padding: 0; border: 0; color: #d9c77f; background: transparent; font: 800 clamp(8px, 1.18vw, 19px)/1 serif; text-shadow: 0 2px #090704; cursor: pointer; }
+.disconnect i { display: inline-grid; place-items: center; width: 1.8em; height: 1.25em; margin-right: .35em; color: #2c2518; background: #d6bd65; border: 2px solid #17130e; border-radius: 30% 20% 40% 25%; font-style: normal; }
+
+.lobbyContent { position: absolute; z-index: 3; left: 28.5%; right: 0; top: 0; bottom: 0; color: #e1d6b9; text-shadow: 0 2px 2px #080604; }
+.selectionView, .loadoutView, .readyView { position: absolute; inset: 0; }
+.selectionView > header, .loadoutView > header { position: absolute; left: 5%; right: 5%; top: 5.6%; display: flex; justify-content: space-between; align-items: center; }
+.selectionView > header span, .loadoutView > header span { font: 800 clamp(11px, 1.65vw, 27px)/1 "Noto Sans SC", sans-serif; }
+.selectionView > header button, .loadoutView > header button { padding: .55em .9em; border: 1px solid rgba(213,192,132,.32); color: #d8c57e; background: rgba(20,16,10,.52); font: 700 clamp(6px, .76vw, 12px)/1 sans-serif; cursor: pointer; }
+.characterQuote { position: absolute; left: 21%; right: 21%; top: 11%; margin: 0; color: rgba(225,214,185,.78); font: 600 clamp(7px, .9vw, 15px)/1 sans-serif; text-align: center; }
+.portraitGrid { position: absolute; left: 6%; right: 6%; top: 18%; height: 43%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6% 4%; align-content: center; }
+.portraitCard { position: relative; justify-self: center; width: 70%; aspect-ratio: 1; padding: 0; border: 0; color: #dbc98e; background: transparent; cursor: pointer; transition: transform .12s ease, filter .12s ease; }
+.portraitCard:hover, .portraitSelected { transform: translateY(-4%) scale(1.08) rotate(-1deg); filter: brightness(1.18); }
+.portraitFrame { position: absolute; inset: 0; width: 100%; height: 100%; filter: sepia(.4) brightness(.7); transform: scale(1.17); }
+.portraitImage { position: absolute; z-index: 1; left: 9%; top: 8%; width: 82%; height: 78%; object-fit: contain; filter: saturate(.72); }
+.portraitCard span { position: absolute; z-index: 2; left: -30%; right: -30%; bottom: -12%; font: 800 clamp(7px, .86vw, 14px)/1 "Noto Sans SC", sans-serif; text-shadow: 0 2px 2px #000; }
+.portraitSelected::after { content: ""; position: absolute; z-index: 3; inset: -12%; border: clamp(1px, .2vw, 3px) solid #d8b84f; border-radius: 48% 45% 52% 43%; box-shadow: 0 0 14px rgba(217,183,74,.42), inset 0 0 10px rgba(217,183,74,.2); transform: rotate(2deg); }
+.characterDetails { position: absolute; left: 18%; right: 18%; bottom: 10.7%; min-height: 16%; padding: 2.2% 4%; text-align: center; background: radial-gradient(ellipse, rgba(19,15,9,.72), transparent 72%); }
+.characterDetails::before { content: "❦ ───────── ❦"; display: block; margin-bottom: 2%; color: rgba(215,193,132,.5); font-size: clamp(6px, .8vw, 13px); }
+.characterDetails h2 { margin: 0 0 2%; color: var(--portal-gold); font: 800 clamp(9px, 1.32vw, 21px)/1 "Noto Sans SC", sans-serif; }
+.characterDetails p { display: inline-block; margin: .3% 2%; color: rgba(229,219,191,.78); font: 600 clamp(6px, .72vw, 12px)/1.2 sans-serif; }
+
+.paperButton { position: relative; display: block; width: clamp(82px, 9vw, 145px); aspect-ratio: 2.23; padding: 0; border: 0; color: #19140e; background: transparent; cursor: pointer; }
+.paperButtonWide { width: clamp(115px, 15vw, 240px); transform: scaleX(1.35); }
+.paperButton canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.paperButton span { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; padding-bottom: 3%; font: 900 clamp(8px, 1.03vw, 17px)/1 "Noto Sans SC", sans-serif; text-shadow: 0 1px rgba(255,255,255,.35); }
+.paperButtonWide span { transform: scaleX(.74); }
+.primaryAction { position: absolute; z-index: 4; right: 5%; bottom: 4%; }
+
+.heroPreview { position: absolute; left: 6%; top: 15%; bottom: 13%; width: 49%; text-align: center; }
+.heroPreview h2 { position: absolute; z-index: 2; left: 0; right: 0; top: -5%; margin: 0; color: #e5cc69; font: 900 clamp(22px, 4vw, 65px)/1 "Noto Sans SC", sans-serif; letter-spacing: -.08em; transform: rotate(-2deg); }
+.heroPreview canvas { width: 75%; height: 76%; margin-top: 12%; filter: drop-shadow(0 12px 10px #050403); }
+.heroPreview p { margin: -2% 0 0; font: 700 clamp(7px, .9vw, 15px)/1 sans-serif; }
+.wardrobe { position: absolute; top: 14%; right: 4%; width: 44%; height: 69%; padding: 1.5%; background: rgba(8,7,5,.46); border: 1px solid rgba(211,191,133,.2); box-shadow: 0 14px 36px rgba(0,0,0,.32); }
+.wardrobe nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2%; margin-bottom: 5%; }
+.wardrobe nav button, .inventoryTop button { aspect-ratio: 1.05; border: 2px solid #18130d; color: #251d11; background: #aa9870; font: 900 clamp(7px, 1vw, 16px)/1 serif; box-shadow: inset 0 0 0 2px rgba(236,217,158,.45); }
+.wardrobe nav .activeSlot { background: #d6bd65; transform: translateY(-5%) rotate(2deg); }
+.inventoryTop { height: 12%; display: flex; gap: 2%; align-items: center; margin-bottom: 3%; }
+.inventoryTop button { height: 100%; aspect-ratio: 1.5; font-size: clamp(5px, .67vw, 11px); }
+.inventoryTop span { margin-left: auto; font: 600 clamp(7px, 1vw, 16px)/1 "DM Mono", monospace; }
+.skinGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5% 3%; }
+.skinGrid button { aspect-ratio: 1.05; border: 3px solid #0b0906; color: #bba45e; background: linear-gradient(135deg, #786455, #2b251f); box-shadow: inset 0 0 0 2px rgba(211,192,136,.18); }
+.skinGrid button:nth-child(3n) { background: linear-gradient(135deg, #775d54, #33221f); }
+.skinGrid button span { display: grid; place-items: center; width: 60%; aspect-ratio: 1; margin: auto; border-radius: 50%; background: rgba(10,8,6,.45); font: 900 clamp(7px, 1vw, 17px)/1 serif; }
+.skinGrid .chosenSkin { border-color: #d8bd70; box-shadow: 0 0 0 2px #2a2010, inset 0 0 12px #d8bd70; }
+
+.readyView { display: flex; flex-direction: column; align-items: center; padding: 9% 7% 5%; text-align: center; }
+.readyKicker { color: #a38f5d; font: 600 clamp(6px, .72vw, 12px)/1 "DM Mono", monospace; letter-spacing: .2em; }
+.readyView h2 { margin: 1.5% 0 1%; color: #e1cc80; font: 900 clamp(22px, 3.5vw, 56px)/1 "Noto Sans SC", sans-serif; }
+.readyView > p { margin: 0; color: rgba(225,214,185,.7); font-size: clamp(7px, .8vw, 13px); }
+.readyCards { width: 100%; margin-top: 5%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7% 3%; }
+.readyCards > div { height: clamp(70px, 10vw, 160px); display: grid; grid-template-columns: 38% 1fr; grid-template-rows: 1fr 1fr; align-items: center; padding: 5%; text-align: left; background: rgba(8,7,5,.48); border: 1px solid rgba(215,193,132,.24); }
+.readyCards canvas, .emptyPlayer i { grid-row: 1 / 3; width: 90%; height: 90%; object-fit: contain; }
+.readyCards b { align-self: end; color: #d8bd70; font: 800 clamp(7px, .82vw, 13px)/1 sans-serif; }
+.readyCards span { align-self: start; margin-top: 6%; color: #8f815d; font: 500 clamp(6px, .65vw, 10px)/1 sans-serif; }
+.emptyPlayer { opacity: .52; }
+.emptyPlayer i { display: grid; place-items: center; color: #8e7b53; border: 1px dashed #806f4c; border-radius: 50%; font: 800 clamp(15px, 2vw, 32px)/1 serif; }
+.cancelReady { margin-top: auto; padding: .7em 1.6em; border: 1px solid #8b774b; color: #d7c384; background: rgba(8,7,5,.54); font-weight: 700; cursor: pointer; }
+
+.runtime { position: absolute; z-index: 9; right: 1.2%; bottom: 1.3%; max-width: 45%; padding: 5px 8px; color: rgba(224,207,157,.62); background: rgba(0,0,0,.3); font: 500 clamp(5px, .57vw, 9px)/1 "DM Mono", monospace; letter-spacing: .04em; }
+.page :global(.assetRow) i[data-kind="状态"] { background: #c08a35; }
+
+@keyframes portalTurn { to { transform: scale(1.2, .76) rotate(355deg); } }
+
+@media (max-width: 820px) {
+  .gameViewport { min-width: 720px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portalBackground::before { animation: none; }
+  .portraitCard { transition: none; }
+}
