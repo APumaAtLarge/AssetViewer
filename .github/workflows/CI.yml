@@ -70,6 +70,8 @@ jobs:
           DYN_INDEX: ${{ secrets.DYN_INDEX }}
           DYN_MAGIC_NUMBER: ${{ secrets.DYN_MAGIC_NUMBER }}
         with:
+          # 仓库里同时有 pnpm-lock.yaml，tauri-action 会误用 pnpm；CI 用 npm 安装，这里固定用 npx
+          tauriScript: npx tauri
           tagName: app-v__VERSION__ # the action automatically replaces \_\_VERSION\_\_ with the app version.
           releaseName: 'Asset Archive v__VERSION__'
           releaseBody: 'See the assets to download this version and install.'
