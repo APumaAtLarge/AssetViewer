@@ -1,6 +1,7 @@
 name: 'Build and Release Tauri App'
 
 on:
+  workflow_dispatch:   # 可在 GitHub 网页 Actions 页手动点 Run workflow
   push:
     tags:
       - 'v*'
@@ -19,10 +20,9 @@ jobs:
           #   args: '--target x86_64-apple-darwin'
           # - platform: 'ubuntu-22.04'
           #   args: ''
-          - platform: 'macos-latest' # for Intel based macs.
-            args: '--target universal-apple-darwin --features publish'
+          # 只打 Windows 包；需要 mac 版时再加回 macos-latest
           - platform: 'windows-latest'
-            args: '--target x86_64-pc-windows-msvc --features publish'
+            args: '--target x86_64-pc-windows-msvc --features publish --config src-tauri/tauri.ci.conf.json'
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -66,9 +66,7 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           CMAKE_POLICY_VERSION_MINIMUM: 3.5
-          GITHUB_TOKEN: ${{ secrets.TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DYN_INDEX: ${{ secrets.DYN_INDEX }}
           DYN_MAGIC_NUMBER: ${{ secrets.DYN_MAGIC_NUMBER }}
         with:
