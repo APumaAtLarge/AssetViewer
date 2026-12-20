@@ -34,7 +34,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - name: setup CMake
-        # Windows 也装：同时提供 ninja，配合下面的 CMAKE_GENERATOR=Ninja 使用
+        if : matrix.platform != 'windows-latest' # Windows 用 runner 自带的 CMake（认识已装的 VS 版本）
         uses: lukka/get-cmake@latest
         with:
           cmake-version: 3.22.1
@@ -60,13 +60,23 @@ jobs:
         with:
           workspaces: './src-tauri -> target'
 
-      # 旧版 cmake crate (0.1.51) 识别不了 runner 上新版 Visual Studio 的生成器，
-      # 改用 Ninja + MSVC 开发环境；aws-lc-sys 在 Windows 上还需要 NASM
-      - name: setup MSVC dev env (windows only)
+      # 旧版 cmake crate (0.1.51) 认不出 runner 上新版 VS，会报 "couldn't determine visual studio generator"。
+      # 这里用 vswhere 查出已装 VS 的版本，显式设置 CMAKE_GENERATOR。
+      # 不能用 Ninja：clippers 的 build.rs 写死在 build/<Release> 目录找 clip.lib（VS 多配置生成器的布局）。
+      - name: pick Visual Studio CMake generator (windows only)
         if: matrix.platform == 'windows-latest'
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $ver = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion
+          $major = [int]($ver.Split('.')[0])
+          $years = @{ 16 = '2019'; 17 = '2022'; 18 = '2026' }
+          if (-not $years.ContainsKey($major)) { throw "Unknown Visual Studio major version: $ver" }
+          $gen = "Visual Studio $major $($years[$major])"
+          cmake --version
+          if (-not ((cmake --help) -match [regex]::Escape($gen))) { throw "CMake does not support generator '$gen'" }
+          Write-Host "Using CMAKE_GENERATOR=$gen"
+          "CMAKE_GENERATOR=$gen" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: setup NASM (windows only)
         if: matrix.platform == 'windows-latest'
@@ -81,7 +91,6 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           CMAKE_POLICY_VERSION_MINIMUM: 3.5
-          CMAKE_GENERATOR: Ninja
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DYN_INDEX: ${{ secrets.DYN_INDEX }}
           DYN_MAGIC_NUMBER: ${{ secrets.DYN_MAGIC_NUMBER }}
